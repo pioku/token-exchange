@@ -17,6 +17,7 @@
     "paths": {
       "@punks/data-access": ["libs/data-access/src/index.ts"],
       "@punks/exchange": ["libs/features/exchange/src/index.ts"],
+      "@punks/exchange-store": ["libs/store/exchange-store/src/index.ts"],
       "@punks/ui": ["libs/ui/src/index.ts"]
     }
   },
