@@ -1,3 +1,4 @@
+import { reducers, AppEffects } from '@punks/app-store';
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
@@ -7,7 +8,6 @@ import { provideRouter } from '@angular/router';
 import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
-import { reducers, AppEffects } from '@punks/app-store';
 
 export const appConfig: ApplicationConfig = {
   providers: [
