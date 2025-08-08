@@ -1,1 +1,2 @@
-export * from './lib/exchange-store/exchange-store';
+export * from './lib/exchange.models';
+export * from './lib/exchange.reducer';

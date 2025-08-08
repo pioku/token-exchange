@@ -1,4 +1,9 @@
+import { ExchangeState, exchangeFeatureKey, exchangeReducer } from '@punks/exchange-store';
 import { ActionReducerMap } from '@ngrx/store';
 import { AppState } from './app.state';
 
-export const reducers: ActionReducerMap<AppState> = {};
+export interface State extends AppState {
+  [exchangeFeatureKey]: ExchangeState;
+}
+
+export const reducers: ActionReducerMap<State> = { [exchangeFeatureKey]: exchangeReducer };
