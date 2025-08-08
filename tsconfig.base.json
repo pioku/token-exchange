@@ -15,6 +15,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@punks/app-store": ["libs/store/app-store/src/index.ts"],
       "@punks/data-access": ["libs/data-access/src/index.ts"],
       "@punks/exchange": ["libs/features/exchange/src/index.ts"],
       "@punks/exchange-store": ["libs/store/exchange-store/src/index.ts"],
