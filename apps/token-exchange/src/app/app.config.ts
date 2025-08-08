@@ -7,7 +7,7 @@ import { provideRouter } from '@angular/router';
 import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
-import { AppEffects, reducers } from '@punks/exchange-store';
+import { reducers, AppEffects } from '@punks/app-store';
 
 export const appConfig: ApplicationConfig = {
   providers: [
