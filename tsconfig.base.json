@@ -15,6 +15,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@punks/data-access": ["libs/data-access/src/index.ts"],
       "@punks/ui": ["libs/ui/src/index.ts"]
     }
   },
