@@ -21,5 +21,15 @@ export const exchangeReducer = createReducer<ExchangeState>(
     ...state,
     fromToken: state.toToken,
     toToken: state.fromToken,
+  })),
+
+  on(ExchangeActions.setFromAmount, (state, { amount }) => ({
+    ...state,
+    fromAmount: amount,
+  })),
+
+  on(ExchangeActions.setToAmount, (state, { amount }) => ({
+    ...state,
+    toAmount: amount,
   }))
 );
