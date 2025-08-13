@@ -1,1 +1,1 @@
-export * from './lib/exchange/exchange';
+export * from './lib/exchange/page/page';

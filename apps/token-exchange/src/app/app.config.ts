@@ -1,19 +1,22 @@
+import { ExchangePage } from '@punks/exchange';
 import { reducers, AppEffects } from '@punks/app-store';
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Routes } from '@angular/router';
 import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
+
+export const routes: Routes = [{ path: '', component: ExchangePage }];
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter([]),
+    provideRouter(routes),
     provideStore(reducers),
     provideEffects([AppEffects]),
     provideStoreDevtools({
