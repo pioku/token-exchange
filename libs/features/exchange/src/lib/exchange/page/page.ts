@@ -7,16 +7,17 @@ import {
   setFromToken,
   setToAmount,
   setToToken,
+  swapTokens,
 } from '@punks/exchange-store';
 import { Store } from '@ngrx/store';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AmountInput, TokenSelect } from '@punks/ui';
+import { AmountInput, SwapButton, TokenSelect } from '@punks/ui';
 
 @Component({
   standalone: true,
   selector: 'lib-features-exchange-page',
-  imports: [CommonModule, AmountInput, TokenSelect],
+  imports: [CommonModule, AmountInput, TokenSelect, SwapButton],
   templateUrl: './page.html',
 })
 export class ExchangePage {
@@ -31,13 +32,20 @@ export class ExchangePage {
   onFromToken(token: string) {
     this.store.dispatch(setFromToken({ token }));
   }
+
   onFromAmount(amount: number | null) {
     this.store.dispatch(setFromAmount({ amount: Number(amount ?? 0) }));
   }
+
   onToToken(token: string) {
     this.store.dispatch(setToToken({ token }));
   }
+
   onToAmount(amount: number | null) {
     this.store.dispatch(setToAmount({ amount: Number(amount ?? 0) }));
+  }
+
+  onTokensSwap() {
+    this.store.dispatch(swapTokens());
   }
 }
