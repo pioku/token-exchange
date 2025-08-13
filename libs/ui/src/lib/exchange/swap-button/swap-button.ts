@@ -7,6 +7,6 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   template: '<button type="button" (click)="swap.emit()">Swap</button>',
 })
-export class SwapButton {
+export class ExchangeSwapButton {
   @Output() swap = new EventEmitter<void>();
 }

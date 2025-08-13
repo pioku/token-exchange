@@ -8,3 +8,14 @@ export const selectFromToken = createSelector(selectExchangeState, (s) => s.from
 export const selectToToken = createSelector(selectExchangeState, (s) => s.toToken);
 export const selectFromAmount = createSelector(selectExchangeState, (s) => s.fromAmount);
 export const selectToAmount = createSelector(selectExchangeState, (s) => s.toAmount);
+export const selectIsSubmitEnabled = createSelector(
+  selectFromToken,
+  selectToToken,
+  selectFromAmount,
+  selectToAmount,
+  (fromT, toT, fromA, toA) =>
+    !!fromT && !!toT && fromT !== toT && fromA != null && toA != null && fromA > 0 && toA > 0
+);
+export const selectSubmitLabel = createSelector(selectFromToken, (fromT) =>
+  `Sell ${fromT ?? ''}`.trim()
+);

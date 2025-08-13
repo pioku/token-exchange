@@ -1,6 +1,8 @@
 import {
   selectFromAmount,
   selectFromToken,
+  selectIsSubmitEnabled,
+  selectSubmitLabel,
   selectToAmount,
   selectToToken,
   setFromAmount,
@@ -12,12 +14,12 @@ import {
 import { Store } from '@ngrx/store';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AmountInput, SwapButton, TokenSelect } from '@punks/ui';
+import { AmountInput, ExchangeSwapButton, ExchangeSubmitButton, TokenSelect } from '@punks/ui';
 
 @Component({
   standalone: true,
   selector: 'lib-features-exchange-page',
-  imports: [CommonModule, AmountInput, TokenSelect, SwapButton],
+  imports: [CommonModule, AmountInput, TokenSelect, ExchangeSwapButton, ExchangeSubmitButton],
   templateUrl: './page.html',
 })
 export class ExchangePage {
@@ -28,6 +30,8 @@ export class ExchangePage {
   fromAmount$ = this.store.select(selectFromAmount);
   toToken$ = this.store.select(selectToToken);
   toAmount$ = this.store.select(selectToAmount);
+  isSubmitEnabled$ = this.store.select(selectIsSubmitEnabled);
+  submitLabel$ = this.store.select(selectSubmitLabel);
 
   onFromToken(token: string) {
     this.store.dispatch(setFromToken({ token }));
@@ -47,5 +51,13 @@ export class ExchangePage {
 
   onTokensSwap() {
     this.store.dispatch(swapTokens());
+  }
+
+  onSubmit() {
+    this.store
+      .select((s: any) => s.exchange)
+      .subscribe((s) => {
+        alert(`Exchanged ${s.fromAmount} ${s.fromToken} → ${s.toAmount} ${s.toToken}`);
+      });
   }
 }

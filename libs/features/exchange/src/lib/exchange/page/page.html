@@ -12,9 +12,7 @@
   />
 </section>
 
-<section>
-  <lib-ui-exchange-swap-button (swap)="onTokensSwap()"></lib-ui-exchange-swap-button>
-</section>
+<lib-ui-exchange-swap-button (swap)="onTokensSwap()" />
 
 <section style="padding: 16px">
   <lib-ui-token-select
@@ -29,3 +27,9 @@
     (valueChange)="onToAmount($event)"
   />
 </section>
+
+<lib-ui-exchange-submit-button
+  [label]="(submitLabel$ | async) ?? 'Sell'"
+  [disabled]="(isSubmitEnabled$ | async) === false"
+  (submitted)="onSubmit()"
+/>
