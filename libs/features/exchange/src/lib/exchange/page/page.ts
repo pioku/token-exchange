@@ -1,8 +1,12 @@
 import {
   selectFromAmount,
   selectFromToken,
+  selectToAmount,
+  selectToToken,
   setFromAmount,
   setFromToken,
+  setToAmount,
+  setToToken,
 } from '@punks/exchange-store';
 import { Store } from '@ngrx/store';
 import { Component, inject } from '@angular/core';
@@ -13,21 +17,7 @@ import { AmountInput, TokenSelect } from '@punks/ui';
   standalone: true,
   selector: 'lib-features-exchange-page',
   imports: [CommonModule, AmountInput, TokenSelect],
-  template: `
-    <section style="padding:16px">
-      <lib-ui-token-select
-        label="From"
-        [token]="fromToken$ | async"
-        [options]="tokenOptions"
-        (tokenChange)="onFromToken($event)"
-      />
-      <lib-ui-amount-input
-        label="Amount"
-        [value]="fromAmount$ | async"
-        (valueChange)="onFromAmount($event)"
-      />
-    </section>
-  `,
+  templateUrl: './page.html',
 })
 export class ExchangePage {
   private store = inject(Store);
@@ -35,11 +25,19 @@ export class ExchangePage {
 
   fromToken$ = this.store.select(selectFromToken);
   fromAmount$ = this.store.select(selectFromAmount);
+  toToken$ = this.store.select(selectToToken);
+  toAmount$ = this.store.select(selectToAmount);
 
   onFromToken(token: string) {
     this.store.dispatch(setFromToken({ token }));
   }
   onFromAmount(amount: number | null) {
     this.store.dispatch(setFromAmount({ amount: Number(amount ?? 0) }));
+  }
+  onToToken(token: string) {
+    this.store.dispatch(setToToken({ token }));
+  }
+  onToAmount(amount: number | null) {
+    this.store.dispatch(setToAmount({ amount: Number(amount ?? 0) }));
   }
 }
