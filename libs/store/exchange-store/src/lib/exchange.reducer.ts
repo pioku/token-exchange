@@ -10,17 +10,23 @@ export const exchangeReducer = createReducer<ExchangeState>(
   on(ExchangeActions.setFromToken, (state, { token }) => ({
     ...state,
     fromToken: token,
+    fromAmount: null,
+    toAmount: null,
   })),
 
   on(ExchangeActions.setToToken, (state, { token }) => ({
     ...state,
     toToken: token,
+    fromAmount: null,
+    toAmount: null,
   })),
 
   on(ExchangeActions.swapTokens, (state) => ({
     ...state,
     fromToken: state.toToken,
     toToken: state.fromToken,
+    fromAmount: null,
+    toAmount: null,
   })),
 
   on(ExchangeActions.setFromAmount, (state, { amount }) => ({
