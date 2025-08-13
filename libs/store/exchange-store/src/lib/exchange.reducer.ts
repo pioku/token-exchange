@@ -31,5 +31,11 @@ export const exchangeReducer = createReducer<ExchangeState>(
   on(ExchangeActions.setToAmount, (state, { amount }) => ({
     ...state,
     toAmount: amount,
+  })),
+
+  on(ExchangeActions.setPrice, (state, { price, timeStamp }) => ({
+    ...state,
+    price,
+    lastUpdated: timeStamp,
   }))
 );

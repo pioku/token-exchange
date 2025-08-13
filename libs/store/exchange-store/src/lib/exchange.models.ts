@@ -3,6 +3,8 @@ export interface ExchangeState {
   toToken: string | null;
   fromAmount: number | null;
   toAmount: number | null;
+  price: number;
+  lastUpdated: number | null;
 }
 
 export const initialExchangeState: ExchangeState = {
@@ -10,4 +12,6 @@ export const initialExchangeState: ExchangeState = {
   toToken: null,
   fromAmount: null,
   toAmount: null,
+  price: 0,
+  lastUpdated: null,
 };

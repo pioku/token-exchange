@@ -54,10 +54,11 @@ export class ExchangePage {
   }
 
   onSubmit() {
-    this.store
+    const sub = this.store
       .select((s: any) => s.exchange)
       .subscribe((s) => {
         alert(`Exchanged ${s.fromAmount} ${s.fromToken} → ${s.toAmount} ${s.toToken}`);
       });
+    sub.unsubscribe();
   }
 }

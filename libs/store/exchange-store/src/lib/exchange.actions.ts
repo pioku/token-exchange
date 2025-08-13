@@ -8,3 +8,7 @@ export const setFromAmount = createAction(
   props<{ amount: number }>()
 );
 export const setToAmount = createAction('[Exchange] Set To Amount', props<{ amount: number }>());
+export const setPrice = createAction(
+  '[Exchange] Set Price',
+  props<{ price: number; timeStamp: number }>()
+);

@@ -9,6 +9,7 @@ import { provideRouter, Routes } from '@angular/router';
 import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { ExchangeEffects } from '@punks/exchange-store';
 
 export const routes: Routes = [{ path: '', component: ExchangePage }];
 
@@ -18,7 +19,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideStore(reducers),
-    provideEffects([AppEffects]),
+    provideEffects([AppEffects, ExchangeEffects]),
     provideStoreDevtools({
       maxAge: 25,
       logOnly: false,
