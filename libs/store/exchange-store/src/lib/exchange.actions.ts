@@ -1,4 +1,5 @@
 import { createAction, props } from '@ngrx/store';
+import { Priority } from './exchange.models';
 
 export const setFromToken = createAction('[Exchange] Set From Token', props<{ token: string }>());
 export const setToToken = createAction('[Exchange] Set To Token', props<{ token: string }>());
@@ -12,3 +13,4 @@ export const setPrice = createAction(
   '[Exchange] Set Price',
   props<{ price: number; timeStamp: number }>()
 );
+export const setPriority = createAction('[Exchange] Set Priority', props<{ priority: Priority }>());

@@ -12,7 +12,7 @@
   />
 </section>
 
-<lib-ui-exchange-swap-button (swap)="onTokensSwap()" />
+<lib-ui-exchange-swap-button (swap)="onTokensSwap()" [disabled]="(canSwap$ | async) === false" />
 
 <section style="padding: 16px">
   <lib-ui-token-select

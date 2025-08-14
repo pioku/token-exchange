@@ -1,4 +1,5 @@
 import {
+  selectCanSwap,
   selectFromAmount,
   selectFromToken,
   selectIsSubmitEnabled,
@@ -32,6 +33,7 @@ export class ExchangePage {
   toAmount$ = this.store.select(selectToAmount);
   isSubmitEnabled$ = this.store.select(selectIsSubmitEnabled);
   submitLabel$ = this.store.select(selectSubmitLabel);
+  canSwap$ = this.store.select(selectCanSwap);
 
   onFromToken(token: string) {
     this.store.dispatch(setFromToken({ token }));
