@@ -17,6 +17,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AmountInput, ExchangeSwapButton, ExchangeSubmitButton, TokenSelect } from '@punks/ui';
 import { take } from 'rxjs';
+import { AppState } from '@punks/app-store';
 
 @Component({
   standalone: true,
@@ -58,7 +59,7 @@ export class ExchangePage {
 
   onSubmit() {
     this.store
-      .select((s) => s.exchange)
+      .select((s: AppState) => s.exchange)
       .pipe(take(1))
       .subscribe((s) => {
         alert(`Exchanged ${s.fromAmount} ${s.fromToken} → ${s.toAmount} ${s.toToken}`);
