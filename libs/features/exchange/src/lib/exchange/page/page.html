@@ -1,35 +1,37 @@
-<section style="padding: 16px">
-  <lib-ui-token-select
-    label="From"
-    [token]="fromToken$ | async"
-    [options]="tokenOptions"
-    (tokenChange)="onFromToken($event)"
-  />
-  <lib-ui-amount-input
-    label="Amount"
-    [value]="fromAmount$ | async"
-    (valueChange)="onFromAmount($event)"
-  />
-</section>
+<div class="container exchange-page">
+  <section>
+    <lib-ui-token-select
+      label="From"
+      [token]="fromToken$ | async"
+      [options]="tokenOptions"
+      (tokenChange)="onFromToken($event)"
+    />
+    <lib-ui-amount-input
+      label="Amount"
+      [value]="fromAmount$ | async"
+      (valueChange)="onFromAmount($event)"
+    />
+  </section>
 
-<lib-ui-exchange-swap-button (swap)="onTokensSwap()" [disabled]="(canSwap$ | async) === false" />
+  <lib-ui-exchange-swap-button (swap)="onTokensSwap()" [disabled]="(canSwap$ | async) === false" />
 
-<section style="padding: 16px">
-  <lib-ui-token-select
-    label="To"
-    [token]="toToken$ | async"
-    [options]="tokenOptions"
-    (tokenChange)="onToToken($event)"
-  />
-  <lib-ui-amount-input
-    label="Amount"
-    [value]="toAmount$ | async"
-    (valueChange)="onToAmount($event)"
-  />
-</section>
+  <section>
+    <lib-ui-token-select
+      label="To"
+      [token]="toToken$ | async"
+      [options]="tokenOptions"
+      (tokenChange)="onToToken($event)"
+    />
+    <lib-ui-amount-input
+      label="Amount"
+      [value]="toAmount$ | async"
+      (valueChange)="onToAmount($event)"
+    />
+  </section>
 
-<lib-ui-exchange-submit-button
-  [label]="(submitLabel$ | async) ?? 'Sell'"
-  [disabled]="(isSubmitEnabled$ | async) === false"
-  (submitted)="onSubmit()"
-/>
+  <lib-ui-exchange-submit-button
+    [label]="(submitLabel$ | async) ?? 'Sell'"
+    [disabled]="(isSubmitEnabled$ | async) === false"
+    (submitted)="onSubmit()"
+  />
+</div>

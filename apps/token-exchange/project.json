@@ -22,7 +22,10 @@
             "input": "apps/token-exchange/public"
           }
         ],
-        "styles": ["apps/token-exchange/src/styles.scss"]
+        "styles": ["apps/token-exchange/src/styles.scss"],
+        "stylePreprocessorOptions": {
+          "includePaths": ["libs/ui/styles/src/lib"]
+        }
       },
       "configurations": {
         "production": {
