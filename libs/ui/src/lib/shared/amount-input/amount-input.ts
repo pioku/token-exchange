@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'lib-ui-amount-input',
@@ -7,24 +7,24 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   imports: [CommonModule],
   template: `
     <label>
-      <span>{{ label }}</span>
+      <span>{{ label() }}</span>
       <input
         type="number"
-        [value]="value ?? ''"
-        [placeholder]="placeholder"
-        [disabled]="disabled"
+        [value]="value() ?? ''"
+        [placeholder]="placeholder()"
+        [disabled]="disabled()"
         (input)="onInput($event)"
       />
     </label>
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AmountInput {
-  @Input() label = '';
-  @Input() value: number | null = null;
-  @Input() placeholder = '0.0';
-  @Input() disabled = false;
-
-  @Output() valueChange = new EventEmitter<number | null>();
+  label = input<string>('');
+  value = input<number | null>(null);
+  placeholder = input<string>('0.0');
+  disabled = input<boolean>(false);
+  valueChange = output<number | null>();
 
   onInput(e: Event) {
     const v = (e.target as HTMLInputElement).value;

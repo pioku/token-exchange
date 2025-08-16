@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'lib-ui-token-select',
@@ -7,24 +7,25 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   imports: [CommonModule],
   template: `
     <label>
-      <span>{{ label }}</span>
-      <select [value]="token ?? ''" (change)="onTokenChange($event)">
-        <option value="" disabled>Wybierz token</option>
-        <option *ngFor="let t of options" [value]="t">{{ t }}</option>
+      <span>{{ label() }}</span>
+      <select [value]="token()" (change)="onTokenChange($event)">
+        <option [value]="''" [selected]="token() === null" disabled>Wybierz token</option>
+        @for (opt of options(); track opt) {
+        <option [value]="opt">{{ opt }}</option>
+        }
       </select>
     </label>
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TokenSelect {
-  @Input() label = '';
-  @Input() token: string | null = null;
-  @Input() options: string[] = [];
-  @Output() tokenChange = new EventEmitter<string>();
+  label = input<string>('');
+  token = input<string | null>(null);
+  options = input<string[]>([]);
+  tokenChange = output<string>();
 
   onTokenChange(event: Event): void {
-    const select = event.target as HTMLSelectElement | null;
-    if (select && select.value !== undefined) {
-      this.tokenChange.emit(select.value);
-    }
+    const v = (event.target as HTMLSelectElement).value;
+    this.tokenChange.emit(v);
   }
 }

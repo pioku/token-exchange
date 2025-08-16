@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -6,13 +6,14 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <button type="button" [disabled]="disabled" (click)="submitted.emit()">
-      {{ label }}
+    <button type="button" [disabled]="disabled()" (click)="submitted.emit()">
+      {{ label() }}
     </button>
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExchangeSubmitButton {
-  @Input() label = 'Sell';
-  @Input() disabled = true;
-  @Output() submitted = new EventEmitter<void>();
+  label = input<string>('Sell');
+  disabled = input<boolean>(true);
+  submitted = output<void>();
 }
